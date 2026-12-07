@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla gratis de control de finanzas | El Bolsillo</title>
+<meta name="description" content="Descarga gratis la plantilla de control de finanzas de El Bolsillo y mira a dónde se va tu plata cada mes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<!--
+  CONFIGURACIÓN:
+  1. Al final del archivo, en el bloque de código, edita SHEETS_URL y PLANTILLA_URL.
+  2. En el HTML reemplaza REEMPLAZA_CON_LINK_NU, REEMPLAZA_CON_LINK_LULO y REEMPLAZA_CON_LINK_PRIVACIDAD.
+-->
+<style>
+:root{
+  --ink:#10231f; --pine:#14473b; --pine-dk:#0d322a; --fox:#e4712b; --fox-dk:#b9551a;
+  --coin:#f2b84b; --mist:#eef3f0; --line:#c9d7d1; --white:#fff; --muted:#4d625b;
+  --bg:var(--mist); --text:var(--ink); --card:var(--white);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1c18; --text:#e8f1ed; --card:#142a24; --line:#2a4a40; --muted:#a8bdb5;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,6vw,3.7rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:800}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--fox-dk)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) a{color:var(--coin)}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem}
+.brand span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pine);font-size:1.2rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:20px 0 56px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:30px}}
+.lead{font-size:1.12rem;color:var(--muted)}
+.card{position:relative;background:var(--card);border:2px solid var(--pine);border-radius:18px;padding:26px;box-shadow:6px 6px 0 var(--pine)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card{border-color:var(--fox);box-shadow:6px 6px 0 var(--fox)}}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=email]{width:100%;padding:14px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--text)}
+input[type=email]:focus,button:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0 18px;font-size:.88rem;color:var(--muted)}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+button.cta{width:100%;padding:15px 18px;border:0;border-radius:10px;background:var(--fox);color:#1a0d04;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+button.cta:hover{background:#f08340}
+button.cta:disabled{opacity:.7;cursor:wait}
+.tiny{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;transform:rotate(-1.6deg);max-width:440px;margin:0 auto}
+.sheet-top{background:var(--pine);color:#fff;padding:10px 14px;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:.9rem}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fox)}
+.row b{text-align:right}
+.row.tot{background:var(--mist);font-weight:800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .row.tot{background:#0d1c18}}
+section.band{padding:48px 0;border-top:2px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.cols p{color:var(--muted);margin:0}
+.fox{display:flex;gap:18px;align-items:flex-start}
+.fox .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--fox);display:grid;place-items:center;font-size:2rem}
+footer{padding:32px 0 48px;border-top:2px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{max-width:80ch}
+#gracias{display:none;padding:30px 0 60px}
+body.ok #gracias{display:block}
+body.ok #inicio{display:none}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;background:var(--fox);color:#1a0d04 !important;font-weight:800;text-decoration:none}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media (max-width:640px){.refs{grid-template-columns:1fr}}
+.refs .card{box-shadow:none;border-width:2px;border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span aria-hidden="true">🦊</span> El Bolsillo</div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <div>
+        <h1>¿A dónde se va tu plata cada mes?</h1>
+        <p class="lead">Descarga gratis la plantilla de control de finanzas de El Zorro. Anota tus ingresos y gastos y mira en una sola hoja cuánto entra, cuánto sale y cuánto te queda.</p>
+        <form id="f" class="card" autocomplete="on">
+          <label for="email">Tu correo</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+          <input type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+          <input type="hidden" name="utm_source" id="u1"><input type="hidden" name="utm_medium" id="u2"><input type="hidden" name="utm_campaign" id="u3">
+          <div class="check">
+            <input id="ok" name="consentimiento" type="checkbox" required>
+            <label for="ok" style="font-weight:400;margin:0">Acepto recibir la plantilla y correos de El Bolsillo sobre finanzas personales. Puedo darme de baja cuando quiera. <a href="REEMPLAZA_CON_LINK_PRIVACIDAD">Política de datos</a>.</label>
+          </div>
+          <button class="cta" type="submit" id="btn">Quiero mi plantilla gratis</button>
+          <p class="tiny" id="msg" role="status">Sin costo. La descargas al instante.</p>
+        </form>
+      </div>
+
+      <div aria-label="Vista previa de la plantilla">
+        <div class="sheet" role="img" aria-label="Ejemplo de hoja con gastos del mes por categoría">
+          <div class="sheet-top"><span>Mi mes</span><span>Diciembre</span></div>
+          <div class="row"><span>Arriendo</span><div class="bar"><i style="width:78%"></i></div><b>Ejemplo</b></div>
+          <div class="row"><span>Mercado</span><div class="bar"><i style="width:52%"></i></div><b>Ejemplo</b></div>
+          <div class="row"><span>Transporte</span><div class="bar"><i style="width:34%"></i></div><b>Ejemplo</b></div>
+          <div class="row"><span>Gastos hormiga</span><div class="bar"><i style="width:22%"></i></div><b>Ejemplo</b></div>
+          <div class="row tot"><span>Te queda</span><div></div><b>Ejemplo</b></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="band">
+      <h2>Qué vas a poder hacer con ella</h2>
+      <div class="cols">
+        <div><h3>Ver tus gastos claros</h3><p>Registra lo que entra y lo que sale por categoría y mira dónde se va la plata.</p></div>
+        <div><h3>Encontrar los gastos hormiga</h3><p>Esos gastos pequeños que se repiten quedan a la vista antes de que se acabe el mes.</p></div>
+        <div><h3>Planear el mes siguiente</h3><p>Usa lo que viste para decidir cuánto ahorrar y cuánto gastar, sin adivinar.</p></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="fox">
+        <div class="av" aria-hidden="true">🦊</div>
+        <div>
+          <h2>Quién es El Zorro</h2>
+          <p>El Zorro es el personaje de El Bolsillo. Prueba retos con plata y cuenta qué pasó, para que aprendas finanzas personales con ejemplos reales y en pesos colombianos.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="gracias" aria-live="polite">
+    <h1>Listo, aquí tienes tu plantilla</h1>
+    <p class="lead">Si la descarga no empezó sola, usa este botón:</p>
+    <p><a class="btn" id="dl" href="#">Descargar la plantilla</a></p>
+
+    <h2 style="margin-top:2em">Mientras tanto</h2>
+    <p>Estas son plataformas que El Zorro usa. <strong>Son enlaces de referido: si abres una cuenta con ellos, El Bolsillo puede recibir una comisión sin costo extra para ti.</strong> Revisa siempre las condiciones de cada una antes de decidir.</p>
+    <div class="refs">
+      <div class="card"><h3>Nu</h3><p>Conoce la cuenta y la tarjeta de Nu.</p><a href="REEMPLAZA_CON_LINK_NU" rel="sponsored noopener">Ver Nu</a></div>
+      <div class="card"><h3>Lulo Bank</h3><p>Conoce las opciones de ahorro de Lulo Bank.</p><a href="REEMPLAZA_CON_LINK_LULO" rel="sponsored noopener">Ver Lulo Bank</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>El Bolsillo ofrece contenido educativo. No es asesoría financiera, de inversión ni legal. Toma tus decisiones con información completa y, si lo necesitas, con un profesional.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* === CONFIGURA ESTO === */
+  var SHEETS_URL    = 'https://docs.google.com/forms/d/e/1FAIpQLSdCpNr0kXIGPYwskfJBXL4wcXq4qwA2a-4U_aH-9C28OjYFOg/formResponse';
+  var PLANTILLA_URL = 'plantilla-control-finanzas.xlsx';    // archivo en tu repo, o enlace de Google Sheets terminado en /copy
+  /* ====================== */
+
+  var form=document.getElementById('f'), btn=document.getElementById('btn'),
+      msg=document.getElementById('msg'), dl=document.getElementById('dl');
+  var isFile=/\.(xlsx|xls|csv|pdf|zip)$/i.test(PLANTILLA_URL);
+  dl.href=PLANTILLA_URL;
+  if(isFile) dl.setAttribute('download','');
+
+  function route(){ document.body.classList.toggle('ok', location.hash==='#gracias'); }
+  window.addEventListener('hashchange',route); route();
+
+  try{
+    var q=new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign'].forEach(function(k,i){
+      var el=document.getElementById('u'+(i+1)); if(el) el.value=q.get(k)||'';
+    });
+  }catch(e){}
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(form.empresa.value) return;
+    btn.disabled=true; btn.textContent='Enviando…'; msg.textContent='';
+    var origen=[form.utm_source.value,form.utm_medium.value,form.utm_campaign.value].filter(Boolean).join(' / ')||'directo';
+    var body=new URLSearchParams();
+    body.append('entry.1850162524', form.email.value.trim().toLowerCase());   // Correo
+    body.append('entry.1357023926', origen);                                  // Fuente
+    body.append('entry.688855182', form.consentimiento.checked ? 'Sí' : 'No'); // Consentimiento
+    fetch(SHEETS_URL,{method:'POST',mode:'no-cors',body:body})
+      .then(function(){
+        location.hash='#gracias'; window.scrollTo(0,0);
+        if(isFile) setTimeout(function(){ dl.click(); },400);
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent='Quiero mi plantilla gratis';
+        msg.textContent='No pudimos enviar tu correo. Revisa tu conexión e inténtalo de nuevo.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
