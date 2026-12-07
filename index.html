@@ -9,13 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <!--
-  CONFIGURACIÓN (busca estos 4 textos y reemplázalos):
-  1. REEMPLAZA_CON_URL_DEL_FORMULARIO  -> la URL "action" de tu formulario (MailerLite, Formspree, etc.)
-  2. REEMPLAZA_CON_LINK_PLANTILLA      -> enlace de copia de tu plantilla (p. ej. Google Sheets "hacer una copia")
-  3. REEMPLAZA_CON_LINK_NU / _LULO     -> tus enlaces de referido
-  4. REEMPLAZA_CON_LINK_PRIVACIDAD     -> tu política de tratamiento de datos
-  Si tu herramienta pide el nombre del campo de correo, aquí es "email".
-  Configura en tu herramienta que, tras suscribirse, redirija a esta misma página con #gracias al final.
+  CONFIGURACIÓN:
+  1. Al final del archivo, en el bloque de código, edita SHEETS_URL y PLANTILLA_URL.
+  2. En el HTML reemplaza REEMPLAZA_CON_LINK_NU, REEMPLAZA_CON_LINK_LULO y REEMPLAZA_CON_LINK_PRIVACIDAD.
 -->
 <style>
 :root{
@@ -45,7 +41,7 @@ header{padding:22px 0}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:20px 0 56px}
 @media (max-width:860px){.hero{grid-template-columns:1fr;gap:30px}}
 .lead{font-size:1.12rem;color:var(--muted)}
-.card{background:var(--card);border:2px solid var(--pine);border-radius:18px;padding:26px;box-shadow:6px 6px 0 var(--pine)}
+.card{position:relative;background:var(--card);border:2px solid var(--pine);border-radius:18px;padding:26px;box-shadow:6px 6px 0 var(--pine)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .card{border-color:var(--fox);box-shadow:6px 6px 0 var(--fox)}}
 label{display:block;font-weight:600;margin-bottom:6px}
 input[type=email]{width:100%;padding:14px 14px;border:2px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--text)}
@@ -54,8 +50,8 @@ input[type=email]:focus,button:focus-visible,a:focus-visible,input[type=checkbox
 .check input{margin-top:4px;width:18px;height:18px;flex:none}
 button.cta{width:100%;padding:15px 18px;border:0;border-radius:10px;background:var(--fox);color:#1a0d04;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
 button.cta:hover{background:#f08340}
+button.cta:disabled{opacity:.7;cursor:wait}
 .tiny{font-size:.82rem;color:var(--muted);margin:12px 0 0}
-/* Vista previa de la plantilla (dibujada en CSS) */
 .sheet{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;transform:rotate(-1.6deg);max-width:440px;margin:0 auto}
 .sheet-top{background:var(--pine);color:#fff;padding:10px 14px;font-weight:600;font-size:.9rem;display:flex;justify-content:space-between}
 .row{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:.9rem}
@@ -72,7 +68,6 @@ section.band{padding:48px 0;border-top:2px solid var(--line)}
 .fox .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--fox);display:grid;place-items:center;font-size:2rem}
 footer{padding:32px 0 48px;border-top:2px solid var(--line);font-size:.84rem;color:var(--muted)}
 footer p{max-width:80ch}
-/* Vista de gracias */
 #gracias{display:none;padding:30px 0 60px}
 body.ok #gracias{display:block}
 body.ok #inicio{display:none}
@@ -94,16 +89,17 @@ body.ok #inicio{display:none}
       <div>
         <h1>¿A dónde se va tu plata cada mes?</h1>
         <p class="lead">Descarga gratis la plantilla de control de finanzas de El Zorro. Anota tus ingresos y gastos y mira en una sola hoja cuánto entra, cuánto sale y cuánto te queda.</p>
-        <form id="f" class="card" method="POST" action="REEMPLAZA_CON_URL_DEL_FORMULARIO">
+        <form id="f" class="card" autocomplete="on">
           <label for="email">Tu correo</label>
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+          <input type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
           <input type="hidden" name="utm_source" id="u1"><input type="hidden" name="utm_medium" id="u2"><input type="hidden" name="utm_campaign" id="u3">
           <div class="check">
             <input id="ok" name="consentimiento" type="checkbox" required>
             <label for="ok" style="font-weight:400;margin:0">Acepto recibir la plantilla y correos de El Bolsillo sobre finanzas personales. Puedo darme de baja cuando quiera. <a href="REEMPLAZA_CON_LINK_PRIVACIDAD">Política de datos</a>.</label>
           </div>
-          <button class="cta" type="submit">Quiero mi plantilla gratis</button>
-          <p class="tiny">Sin costo. Te llega al correo en unos minutos.</p>
+          <button class="cta" type="submit" id="btn">Quiero mi plantilla gratis</button>
+          <p class="tiny" id="msg" role="status">Sin costo. La descargas al instante.</p>
         </form>
       </div>
 
@@ -140,15 +136,15 @@ body.ok #inicio{display:none}
   </main>
 
   <section id="gracias" aria-live="polite">
-    <h1>Revisa tu correo</h1>
-    <p class="lead">Te enviamos la plantilla. Si no la ves en unos minutos, mira en spam o promociones. También puedes abrirla ya:</p>
-    <p><a class="btn" href="REEMPLAZA_CON_LINK_PLANTILLA">Abrir la plantilla</a></p>
+    <h1>Listo, aquí tienes tu plantilla</h1>
+    <p class="lead">Si la descarga no empezó sola, usa este botón:</p>
+    <p><a class="btn" id="dl" href="#">Descargar la plantilla</a></p>
 
     <h2 style="margin-top:2em">Mientras tanto</h2>
     <p>Estas son plataformas que El Zorro usa. <strong>Son enlaces de referido: si abres una cuenta con ellos, El Bolsillo puede recibir una comisión sin costo extra para ti.</strong> Revisa siempre las condiciones de cada una antes de decidir.</p>
     <div class="refs">
-      <div class="card"><h3>Nu</h3><p>Conoce la cuenta y la tarjeta de Nu.</p><a href="REEMPLAZA_CON_LINK_NU" rel="sponsored noopener">Ver Nu</a></div>
-      <div class="card"><h3>Lulo Bank</h3><p>Conoce las opciones de ahorro de Lulo Bank.</p><a href="REEMPLAZA_CON_LINK_LULO" rel="sponsored noopener">Ver Lulo Bank</a></div>
+      <div class="card"><h3>Nu</h3><p>Conoce la cuenta y la tarjeta de Nu.</p><a href="#" rel="sponsored noopener">Ver Nu</a></div>
+      <div class="card"><h3>Lulo Bank</h3><p>Conoce las opciones de ahorro de Lulo Bank.</p><a href="#" rel="sponsored noopener">Ver Lulo Bank</a></div>
     </div>
   </section>
 
@@ -159,15 +155,46 @@ body.ok #inicio{display:none}
 
 <script>
 (function(){
-  function route(){ document.body.classList.toggle('ok', location.hash === '#gracias'); }
-  window.addEventListener('hashchange', route); route();
+  /* === CONFIGURA ESTO === */
+  var SHEETS_URL    = 'https://docs.google.com/forms/d/e/1FAIpQLSdCpNr0kXIGPYwskfJBXL4wcXq4qwA2a-4U_aH-9C28OjYFOg/formResponse';
+  var PLANTILLA_URL = 'plantilla-control-finanzas.xlsx';
+  /* ====================== */
+
+  var form=document.getElementById('f'), btn=document.getElementById('btn'),
+      msg=document.getElementById('msg'), dl=document.getElementById('dl');
+  var isFile=/\.(xlsx|xls|csv|pdf|zip)$/i.test(PLANTILLA_URL);
+  dl.href=PLANTILLA_URL;
+  if(isFile) dl.setAttribute('download','');
+
+  function route(){ document.body.classList.toggle('ok', location.hash==='#gracias'); }
+  window.addEventListener('hashchange',route); route();
+
   try{
-    var q = new URLSearchParams(location.search);
+    var q=new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign'].forEach(function(k,i){
-      var el = document.getElementById('u'+(i+1));
-      if(el) el.value = q.get(k) || '';
+      var el=document.getElementById('u'+(i+1)); if(el) el.value=q.get(k)||'';
     });
   }catch(e){}
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(form.empresa.value) return;
+    btn.disabled=true; btn.textContent='Enviando…'; msg.textContent='';
+    var origen=[form.utm_source.value,form.utm_medium.value,form.utm_campaign.value].filter(Boolean).join(' / ')||'directo';
+    var body=new URLSearchParams();
+    body.append('entry.1850162524', form.email.value.trim().toLowerCase());   // Correo
+    body.append('entry.1357023926', origen);                                  // Fuente
+    body.append('entry.688855182', form.consentimiento.checked ? 'Sí' : 'No'); // Consentimiento
+    fetch(SHEETS_URL,{method:'POST',mode:'no-cors',body:body})
+      .then(function(){
+        location.hash='#gracias'; window.scrollTo(0,0);
+        if(isFile) setTimeout(function(){ dl.click(); },400);
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent='Quiero mi plantilla gratis';
+        msg.textContent='No pudimos enviar tu correo. Revisa tu conexión e inténtalo de nuevo.';
+      });
+  });
 })();
 </script>
 </body>
